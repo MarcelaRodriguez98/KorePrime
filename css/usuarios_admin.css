@@ -1,0 +1,365 @@
+/* = RESET = */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* = FONDO = */
+body {
+    background: url('../uploads/fondo-login.png') no-repeat center center/cover;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* = LAYOUT = */
+.layout {
+    display: flex;
+}
+
+/* = SIDEBAR = */
+.sidebar {
+    width: 240px;
+    background: rgba(71, 70, 70, 0.6);
+    backdrop-filter: blur(15px);
+    height: 100vh;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.sidebar-logo img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.sidebar-nav a {
+    display: block;
+    color: #ccc;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+/* = CONTENIDO = */
+.contenido {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 20px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    color: #ddd;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+}
+.user-info a{
+    margin-left: 1rem;
+}
+.breadcrumb {
+    font-size: 14px;
+}
+
+.cerrar_sesion{
+text-decoration:none;
+    color:white;
+}
+/* HEADER */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-section h1 {
+    font-size: 28px;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-add {
+    background: linear-gradient(45deg, #4CAF50, #66bb6a);
+    border: none;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+}
+
+.create-user-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.create-user-card h2 {
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.create-user-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    color: #e7e7e7;
+    font-size: 0.9rem;
+}
+
+.input-group input,
+.input-group select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: #fff;
+}
+
+.create-user-actions {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+
+/* FILTROS */
+.container-filtros {
+    display: flex;
+    padding: 1rem;
+    gap: 10px;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 1.5rem;
+    border-radius: 1rem;
+}
+
+.container-filtros input, .container-filtros select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: white;
+}
+
+.btn-buscar {
+    background: #3b82f6;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-clear {
+    color: #ddd;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =TABLA = */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Cambiar de collapse a separate es CLAVE */
+    border-spacing: 0;         /* Para que no haya huecos entre celdas */
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1); /* El fondo de la tabla */
+    backdrop-filter: blur(10px);
+    border-radius: 15px;       /* El redondeado que quieres */
+    overflow: hidden;          /* Esto recorta las esquinas de los th y tr */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+tbody tr:hover{
+    background: rgba(255,255,255,0.05);
+    transition: 0.5s;
+}
+
+/* 2. Redondeamos las esquinas de la cabecera (primera fila) */
+thead tr:first-child th:first-child {
+    border-top-left-radius: 15px;
+}
+thead tr:first-child th:last-child {
+    border-top-right-radius: 15px;
+}
+
+/* 3. Redondea las esquinas de la última fila */
+tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+/* 4. Asegura que los th tengan el fondo correcto */
+thead {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    /* Quitamos bordes que puedan ensuciar las esquinas */
+    border: none; 
+}
+
+/* Mantenemos una linea sutil entre filas, 
+   pero que no toque los bordes exteriores */
+tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+table td input:disabled {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #ccc;
+}
+table td input:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.5) ; /* Fondo oscuro transparente */
+    border: 1.5px solid #ff9f43 ;        /* Borde naranja como tus iconos */
+    border-radius: 8px ;                 /* Bordes redondeados */
+    color: #ffffff ;                     /* Texto blanco brillante */
+    padding: 8px 12px ;                  /* Espacio interno para que no pegue al borde */
+    outline: none ;                      /* Quita el resplandor azul por defecto */
+    box-shadow: 0 0 10px rgba(255, 159, 67, 0.3);  /* Un brillo sutil naranja */
+    transition: all 0.3s ease;
+}
+
+table td select {
+    background: white;
+    border-radius: 8px;
+    padding: 6px;
+    border: none;
+}
+
+/* Botones de acción */
+.btn-accion {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 0 3px;
+    transition: 0.2s;
+}
+
+.btn-edit { background: #f3f4f6; color: #374151; }
+.btn-delete { background: #fee2e2; color: #ef4444; }
+
+.btn-accion:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(78vw, 280px);
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        z-index: 2501;
+    }
+
+    body.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .contenido {
+        margin-left: 0;
+        width: 100%;
+        padding: 64px 16px 16px;
+    }
+
+    .top-bar,
+    .header-section,
+    .container-filtros {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container-filtros input,
+    .container-filtros select,
+    .btn-buscar,
+    .btn-clear,
+    .btn-add {
+        width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
